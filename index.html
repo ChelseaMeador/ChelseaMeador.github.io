@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chelsea Meador | IT & Cybersecurity Portfolio</title>
+<meta name="description" content="Chelsea Meador, IT and cybersecurity graduate (B.S. IT & Networking, Cyber Security, 4.0 GPA). Projects, coursework, and narrated presentations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B2A86'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F5FA;
+  --surface:#FFFFFF;
+  --lilac:#EEE8F6;
+  --ink:#1E1B2E;
+  --slate:#5F5B73;
+  --plum:#5B2A86;
+  --plum-deep:#43195F;
+  --line:#DCD6E8;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Public Sans", system-ui, sans-serif;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--plum)}
+a:hover{color:var(--plum-deep)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(246,245,250,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px}
+.nav ul a{color:var(--slate);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{color:var(--plum)}
+@media (max-width:640px){.nav ul{gap:14px}.nav ul li.hide-sm{display:none}.brand{font-size:1rem}.nav ul a{font-size:.88rem}}
+@media (max-width:420px){.nav ul li.hide-xs{display:none}}
+
+/* Hero */
+.hero{padding-top:88px;padding-bottom:64px}
+@media (max-width:640px){.hero{padding-top:56px}}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.hero .lede{font-size:clamp(1.15rem,2.2vw,1.4rem);color:var(--ink);max-width:36ch;margin:28px 0 32px;line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:2px solid var(--plum);transition:background .15s,color .15s}
+.btn.primary{background:var(--plum);color:#fff}
+.btn.primary:hover{background:var(--plum-deep);border-color:var(--plum-deep);color:#fff}
+.btn.ghost{background:transparent;color:var(--plum)}
+.btn.ghost:hover{background:var(--lilac)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:64px 0 0;padding:0;border-top:1px solid var(--line)}
+.facts div{padding:20px 20px 0 0}
+.facts dt{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1}
+.facts dd{margin:6px 0 0;color:var(--slate);font-size:.92rem;line-height:1.4}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts div{padding-bottom:16px}}
+
+/* Sections */
+section.block{padding:72px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+.head p{color:var(--slate);max-width:46ch;margin:0}
+
+/* Projects */
+.project{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding:40px 0;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}
+.project h3{font-size:1.75rem;font-weight:700;margin-bottom:10px}
+.project .course{color:var(--slate);font-size:.92rem;margin-bottom:16px}
+.project .summary{font-size:1.05rem}
+.project dl{margin:0;display:grid;gap:14px}
+.project dt{font-weight:600;font-size:.95rem;color:var(--plum)}
+.project dd{margin:2px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.tools li{background:var(--lilac);color:var(--plum-deep);font-size:.85rem;font-weight:500;padding:4px 12px;border-radius:999px}
+.play{margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 20px 12px 14px;font:600 .98rem var(--body);cursor:pointer;transition:background .15s}
+.play:hover{background:var(--plum)}
+.play svg{flex:none}
+.play .meta{font-weight:400;opacity:.75;font-size:.85rem}
+.featured{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:24px}
+.featured .tag{display:inline-block;background:var(--plum);color:#fff;font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:16px}
+@media (max-width:820px){.project{grid-template-columns:1fr;gap:20px}.featured{padding:28px 22px}}
+
+/* Coursework */
+.degrees{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media (max-width:820px){.degrees{grid-template-columns:1fr}}
+.degree h3{font-size:1.5rem;font-weight:700}
+.degree .when{color:var(--slate);font-size:.92rem;margin:6px 0 20px}
+.courses{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.courses li{border-bottom:1px solid var(--line)}
+.courses details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-weight:600}
+.courses details summary::-webkit-details-marker{display:none}
+.courses summary .chev{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;transition:transform .2s}
+.courses details[open] .chev{transform:rotate(45deg)}
+.courses summary .deck{font-weight:500;font-size:.78rem;color:var(--plum);background:var(--lilac);border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+.courses .body{padding:0 0 18px;color:var(--ink);font-size:.97rem}
+.courses .body .play{margin-top:4px;font-size:.9rem;padding:9px 16px 9px 10px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px}
+.about .big{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.2}
+.about ul{padding-left:1.1em;margin:0}
+.about li{margin-bottom:6px}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:24px}}
+
+/* Contact */
+.contact{background:var(--ink);color:#fff;border-radius:24px;padding:56px 48px;margin:0 0 72px}
+.contact h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:12px}
+.contact p{color:#CFCADD;max-width:48ch}
+.contact .mail{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,3.4vw,2rem);color:#fff;word-break:break-all;text-decoration-color:#9B7CC0;text-underline-offset:6px}
+.contact .mail:hover{color:#E4D9F2}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact .btn.ghost{color:#fff;border-color:#9B7CC0}
+.contact .btn.ghost:hover{background:#2E2943}
+@media (max-width:640px){.contact{padding:36px 24px}}
+footer{color:var(--slate);font-size:.88rem;padding:0 0 40px}
+
+/* Player */
+dialog.player{width:min(1100px,94vw);max-width:none;padding:0;border:0;border-radius:18px;background:#15131F;color:#fff;box-shadow:0 30px 80px rgba(30,27,46,.45)}
+dialog.player::backdrop{background:rgba(30,27,46,.72)}
+.player header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px 14px 22px}
+.player h4{margin:0;font:700 1.05rem var(--display)}
+.player .hint{color:#B9B3CC;font-size:.85rem;margin:2px 0 0}
+.player .close{background:#2E2943;color:#fff;border:0;border-radius:999px;width:38px;height:38px;font-size:1.3rem;cursor:pointer;flex:none}
+.player .close:hover{background:var(--plum)}
+.player .frame{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .foot{padding:10px 22px 14px;font-size:.85rem;color:#B9B3CC}
+.player .foot a{color:#D9C8EE}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Chelsea Meador</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-xs"><a href="#coursework">Coursework</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero wrap">
+    <h1>Chelsea<br>Meador</h1>
+    <p class="lede">IT and cybersecurity graduate. I find the weak spots in a network, explain them in plain language, and help fix them.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:Chelsea.Meador915@outlook.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/chelsea-meador-a98b11345" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="#projects">See my projects</a>
+    </div>
+    <dl class="facts">
+      <div><dt>4.0 GPA</dt><dd>B.S. IT &amp; Networking, Cyber Security specialization</dd></div>
+      <div><dt>9 terms</dt><dd>on the Dean's List at DeVry University</dd></div>
+      <div><dt>A.A.S.</dt><dd>Network Systems Administration, with Honors</dd></div>
+      <div><dt>5+ years</dt><dd>in customer-facing roles before IT</dd></div>
+    </dl>
+  </header>
+
+  <section class="block" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="projects-h">Projects</h2>
+        <p>Hands-on work from my degree. Where there's a presentation, press play to see the slides and hear me walk through them.</p>
+      </div>
+
+      <article class="project featured">
+        <div>
+          <span class="tag">Senior project</span>
+          <h3>IoT equipment tracking for a hospital</h3>
+          <p class="course">TECH460 Senior Project, DeVry University, August 2026</p>
+          <p class="summary">Highpoint Health – Sumner, a 167-bed hospital in Gallatin, TN, was losing an estimated $151,580 a year to staff searching for IV pumps, wheelchairs, and monitors. I designed a fix.</p>
+          <button class="play" data-deck="senior" data-title="IoT equipment tracking for Highpoint Health">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>
+            Play presentation <span class="meta">25 slides, narrated</span>
+          </button>
+        </div>
+        <dl>
+          <div><dt>What I did</dt><dd>Compared a Bluetooth Low Energy real-time location system against passive RFID on cost, accuracy, and fit. Designed the system architecture, a staff alerts dashboard, a work breakdown structure, and a full rollout schedule.</dd></div>
+          <div><dt>Result</dt><dd>Recommended BLE RTLS: it pays for itself in under 8 months and saves about $557,900 over five years (279% ROI).</dd></div>
+          <div><dt>Tools and methods</dt><dd><ul class="tools"><li>BLE RTLS</li><li>RFID</li><li>Cost-benefit &amp; ROI analysis</li><li>Project scheduling</li><li>Dashboard design</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>SOC incident investigation</h3>
+          <p class="course">SEC455 cyber range exercise</p>
+          <p class="summary">A company's Windows IIS web server had been defaced and its data was being sent out. I traced the attack from the first alert to the root cause.</p>
+        </div>
+        <dl>
+          <div><dt>What I did</dt><dd>Followed the attack through SecurityOnion alerts and Splunk logs. Found repeated RDP login attempts from an outside IP, the moment the attacker got in as administrator, and the scripts (data.ps1, datarun.bat, enum.txt) used to deface the site and pull data.</dd></div>
+          <div><dt>Result</dt><dd>Confirmed a brute-force attack and recommended account lockout after failed logins, stronger passwords, and multi-factor authentication.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="tools"><li>SecurityOnion</li><li>Splunk</li><li>Windows Server / IIS</li><li>RDP log analysis</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Ransomware contingency plan</h3>
+          <p class="course">Cybersecurity and Data Privacy</p>
+          <p class="summary">A contingency plan for a financial institution to reduce the risk and impact of a ransomware attack.</p>
+          <button class="play" data-deck="contingency" data-title="Contingency plan for a financial institution">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>
+            Play presentation
+          </button>
+        </div>
+        <dl>
+          <div><dt>What I covered</dt><dd>Privacy regulations, risk analysis, workplace data protection, and how a financial institution prepares for, responds to, and recovers from ransomware.</dd></div>
+          <div><dt>Skills</dt><dd><ul class="tools"><li>Risk analysis</li><li>Business continuity</li><li>Privacy regulations</li><li>Incident planning</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Vulnerability assessment and network analysis</h3>
+          <p class="course">B.S. lab work</p>
+          <p class="summary">Find the weak spots on a set of Linux servers before an attacker does.</p>
+        </div>
+        <dl>
+          <div><dt>What I did</dt><dd>Ran Nessus and Nmap scans, sorted the results by severity, and captured traffic in Wireshark that showed Telnet sending usernames and passwords in plain text.</dd></div>
+          <div><dt>Result</dt><dd>A severity-ranked report with 6 Critical, 3 High, and 15 Medium findings, plus proof that login credentials were exposed on the network.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="tools"><li>Nessus</li><li>Nmap</li><li>Wireshark</li><li>Linux</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Intrusion detection and firewall hardening</h3>
+          <p class="course">B.S. lab work</p>
+          <p class="summary">Catch attacks as they happen and lock hosts down so they're harder to break into.</p>
+        </div>
+        <dl>
+          <div><dt>What I did</dt><dd>Configured and tested Snort IDS rules, ran live memory analysis with Process Hacker and Process Monitor, created SSL/TLS certificates with OpenSSL, and analyzed intrusions in Wireshark. Implemented time-based ACLs and hardened a Kali Linux host with iptables default-DROP rules, then verified them with Nmap and Netcat.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="tools"><li>Snort</li><li>iptables</li><li>ACLs</li><li>OpenSSL</li><li>Wireshark</li><li>Nmap</li><li>Netcat</li></ul></dd></div>
+        </dl>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Modernizing Westmoreland's water system</h3>
+          <p class="course">Advanced Composition, June 2025</p>
+          <p class="summary">Research on the failing water infrastructure in Westmoreland, Tennessee, and a proposal for practical fixes.</p>
+          <button class="play" data-deck="westmoreland" data-title="Modernizing Westmoreland's water system">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>
+            Play presentation <span class="meta">8 slides</span>
+          </button>
+        </div>
+        <dl>
+          <div><dt>Why it matters</dt><dd>It shows how I work outside the lab too: research a real problem, weigh the evidence, and explain it clearly to people who need to act on it.</dd></div>
+          <div><dt>Skills</dt><dd><ul class="tools"><li>Research</li><li>Persuasive writing</li><li>Presenting</li></ul></dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="coursework" aria-labelledby="coursework-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="coursework-h">Coursework</h2>
+        <p>Open a course to see what I learned. Courses marked “deck” have a presentation you can play.</p>
+      </div>
+      <div class="degrees">
+        <div class="degree">
+          <h3>B.S. Information Technology &amp; Networking</h3>
+          <p class="when">Cyber Security specialization, DeVry University, 4.0 GPA</p>
+          <ul class="courses">
+            <li><details><summary><span>Applied AI for Cybersecurity</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Applied machine learning to security problems in Python: phishing detection with logistic regression and decision trees, malware classification with k-means and random forests, network anomaly detection for botnets, spam filtering with NLP, keystroke-based authentication, and fraud detection with IBM Watson.</p></div></details></li>
+            <li><details><summary><span>Ethical Hacking</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Penetration testing with Metasploit, Zenmap, Nessus, and OpenVAS. Covered reconnaissance, port scanning, enumeration, vulnerability assessment, password cracking, web server exploitation, wireless security, and cryptography, in preparation for the EC-Council CEH.</p></div></details></li>
+            <li><details><summary><span>Incident Response and Digital Forensics</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Incident investigation, evidence collection and preservation, and forensic analysis across Windows, Linux, and macOS, including email and mobile devices, chain of custody, data recovery, steganography detection, and network and memory forensics.</p></div></details></li>
+            <li><details><summary><span>Data Center Virtualization</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Hands-on with VirtualBox, VMware vSphere and vCenter, Hyper-V, and Microsoft Virtual Machine Manager. VM configuration and troubleshooting, VDI, virtual storage and networking, data center security, and cloud computing.</p></div></details></li>
+            <li><details><summary><span>Infrastructure Security<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Final project: “Defending the Digital World: Infrastructure Security” (SEC-290).</p><button class="play" data-deck="sec290" data-title="Defending the Digital World: Infrastructure Security"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Cybersecurity and Data Privacy<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Privacy regulations, risk analysis, workplace data protection, and global privacy frameworks. Final project: a ransomware contingency plan for a financial institution.</p><button class="play" data-deck="contingency" data-title="Contingency plan for a financial institution"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Database Systems and Programming</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Designed normalized schemas with ER diagrams, primary and foreign keys with referential integrity, and wrote SQL (SELECT, INSERT, UPDATE, DELETE, multi-table JOINs). Also covered database administration and security.</p></div></details></li>
+            <li><details><summary><span>Technical Writing<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Clear technical documentation, persuasive documents, and structured presentations. Final presentation: how Epic Games could move its corporate culture to a hybrid work model.</p><button class="play" data-deck="techwriting" data-title="Changing corporate culture: Epic Games and hybrid work"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Advanced Composition<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Media literacy, critical analysis, and persuasive writing. Final project: researching Westmoreland's water system and proposing actionable solutions.</p><button class="play" data-deck="westmoreland" data-title="Modernizing Westmoreland's water system"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+          </ul>
+        </div>
+
+        <div class="degree">
+          <h3>A.A.S. Network Systems Administration</h3>
+          <p class="when">With Honors, DeVry University, July 2023 to January 2025</p>
+          <ul class="courses">
+            <li><details><summary><span>Intro to Technology and Information Systems<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Foundations of the Internet of Things: devices and automation, networking and cloud, programming and operating systems, data analytics, and security.</p><button class="play" data-deck="ceis101" data-title="Introduction to Technology and Information Systems"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Operating Systems<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Linux architecture, the file system, shell scripting for automation, system administration, networking, security, troubleshooting, and performance tuning.</p><button class="play" data-deck="os" data-title="CEIS106 Operating Systems"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Introduction to Programming<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Python fundamentals: program structure, selection and repetition, modular design, lists, modules, and basic data analytics.</p><button class="play" data-deck="programming" data-title="CEIS110 Programming"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Fundamentals of IT and Networking<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Addressing and protocols, cabling and wireless, network architecture and segmentation, WANs, risk management, security, performance, and recovery.</p><button class="play" data-deck="netw191" data-title="NETW191 Information Technology and Networking"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Introduction to Digital Devices<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>How digital devices and their components work, digital foundations, and how different systems integrate and work together.</p><button class="play" data-deck="ceis114" data-title="CEIS114 Introduction to Digital Devices"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Fundamentals of Information System Security</span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Threats and vulnerabilities, cryptography, network attacks and defenses, wireless and device security, identity and access management, and risk management.</p></div></details></li>
+            <li><details><summary><span>Applied Physics with Lab<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Motion, force and momentum, energy, torque, electric and magnetic fields, induction, and waves, with lab work that sharpened my analytical problem-solving.</p><button class="play" data-deck="physics" data-title="PHYS204 Applied Physics with Lab"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+            <li><details><summary><span>Ethical and Legal Issues in the Professions<span class="deck">deck</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="body"><p>Why ethics matter at work, workplace regulations, codes of ethics for decision-making, employer obligations, and the role of whistleblowers.</p><button class="play" data-deck="ethics" data-title="Communicating Ethical Values"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#fff"/><path d="M10.5 8.5v9l7-4.5z" fill="#1E1B2E"/></svg>Play presentation</button></div></details></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div>
+        <h2 id="about-h" class="head" style="margin-bottom:16px;font-size:clamp(2rem,4.5vw,3rem);font-weight:800">About me</h2>
+        <p class="big">Calm under pressure, careful with details, and happy to explain the technical stuff.</p>
+      </div>
+      <div>
+        <p>I'm from Middle Tennessee. I finished my B.S. in Information Technology &amp; Networking with a Cyber Security specialization at DeVry University with a 4.0 GPA and nine terms on the Dean's List, after earning my A.A.S. in Network Systems Administration with Honors.</p>
+        <p>Before IT, I spent more than five years in customer-facing jobs at Walmart and MAPCO. That's where I learned to stay patient with frustrated people, solve problems on the spot, and keep things running when it gets busy. I bring the same approach to IT: listen first, find the root cause, and explain the fix in words people understand.</p>
+        <p>I'm looking for a remote IT support, help desk, or junior security analyst role.</p>
+        <p style="margin-bottom:8px;font-weight:600">Tools I've used hands-on</p>
+        <ul class="tools" style="margin-bottom:0">
+          <li>Nessus</li><li>Nmap</li><li>Wireshark</li><li>Snort</li><li>Splunk</li><li>SecurityOnion</li><li>Metasploit</li><li>iptables</li><li>Linux</li><li>Windows Server</li><li>VMware vSphere</li><li>Hyper-V</li><li>Python</li><li>SQL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's talk</h2>
+      <p>Email is the best way to reach me.</p>
+      <a class="mail" href="mailto:Chelsea.Meador915@outlook.com">Chelsea.Meador915@outlook.com</a>
+      <div class="links">
+        <a class="btn ghost" href="https://www.linkedin.com/in/chelsea-meador-a98b11345" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/ChelseaMeador" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">© 2026 Chelsea Meador</footer>
+
+<dialog class="player" id="player" aria-labelledby="player-title">
+  <header>
+    <div>
+      <h4 id="player-title">Presentation</h4>
+      <p class="hint">Use the arrows below the slides to move through them. Click the speaker icon on a slide to hear the narration.</p>
+    </div>
+    <button class="close" type="button" aria-label="Close presentation">×</button>
+  </header>
+  <div class="frame"><iframe title="Presentation" allowfullscreen loading="lazy"></iframe></div>
+  <p class="foot">Slides not loading? <a id="player-open" href="#" target="_blank" rel="noopener">Open the presentation in a new tab</a>.</p>
+</dialog>
+
+<script>
+const DECKS = {
+  senior: "IQQRlC-hrv0_QYOPaMti8u4VAR4PskLpszMndd1KDguFYKM",
+  westmoreland: "IQSeWrh5R2hgSbpa5zz0cYqrASB1zSxSubwA8zZ_rLPG5Zg",
+  ethics: "IQQPhkgB1UjKSIDKfWWyGodCAW7ooscRhBID9gMT1MYRTbg",
+  sec290: "IQTQ0tZ6acB7SYpMo7jisKddAaLFfGgQFvXzByRJ-iRg2ns",
+  physics: "IQRCnOiilS4hQZxcNI4Eht5MAd2nGCSixbT3SdLZ727nrHA",
+  os: "IQRB-wLRlbcwQYOoXmATAP1AActia0524li3oxqqNtzcU1c",
+  programming: "IQRszXwuaXu0QLHjdbcFvSL0AZVjAguNCdvr2OtL9ZyONuk",
+  ceis101: "IQSk3zxAAbeQT51MVv7p7DhfAQeZHmVjwKr-SSJMz8lc51Q",
+  techwriting: "IQS7StIcjgaOTrtnSUaTXK2lAQgeBAkcFl3ozBlvFWkc-NE",
+  contingency: "IQTyXKzmw7ERQI37rCD9G-aDAbhfk_FUUY8owyp8l5KBx_g",
+  netw191: "IQRNFc-zSg5yR6hoMYkJ2nC0AfJy4sJTGyS4lJDOjCg4Jhc",
+  ceis114: "IQTehYzf8YoxTrH1iPdoRPGkAU-UxRdyaVHY6Fhp0lc41fM"
+};
+const deckUrl = id => "https://1drv.ms/p/c/9dbe1f80f64d8ae3/" + DECKS[id] + "?em=2&wdAr=1.7777777777777777";
+const dlg = document.getElementById("player");
+const frame = dlg.querySelector("iframe");
+const titleEl = document.getElementById("player-title");
+const openLink = document.getElementById("player-open");
+let lastButton = null;
+
+document.querySelectorAll(".play[data-deck]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const url = deckUrl(btn.dataset.deck);
+    lastButton = btn;
+    titleEl.textContent = btn.dataset.title || "Presentation";
+    frame.title = btn.dataset.title || "Presentation";
+    frame.src = url;
+    openLink.href = url;
+    if (typeof dlg.showModal === "function") dlg.showModal(); else window.open(url, "_blank", "noopener");
+  });
+});
+function closePlayer(){ dlg.close(); }
+dlg.querySelector(".close").addEventListener("click", closePlayer);
+dlg.addEventListener("click", e => { if (e.target === dlg) closePlayer(); });
+dlg.addEventListener("close", () => { frame.src = "about:blank"; if (lastButton) lastButton.focus(); });
+</script>
+</body>
+</html>
